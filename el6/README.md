@@ -9,5 +9,5 @@ RPM spec for backporting OpenSSH on Enterprise Linux 6 (SysVinit).
 - OpenSSL is built statically and linked into the OpenSSH binaries
   (`WITH_OPENSSL=2`); system OpenSSL stays untouched.
 
-Versions come from `version.env`. For usage and supported distros see
+Versions come from `versions.conf`. For usage and supported distros see
 the root [README.md](../README.md).

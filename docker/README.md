@@ -18,11 +18,11 @@ All built RPM packages will be automatically placed in the `./output/` directory
 You must download the source code and tarballs before building:
 
 ```bash
-# Download the pinned sources from version.env
+# Download the pinned sources from versions.conf
 ./pullsrc.sh
 ```
 
-> **Note**: Run this command only once before starting any builds. It downloads the single pinned set of sources defined in `version.env`. With `DOCKERBUILD=1 ./pullsrc.sh` only the Perl tarball is fetched (used for EL5 image builds).
+> **Note**: Run this command only once before starting any builds. It downloads the single pinned set of sources defined in `versions.conf`. With `DOCKERBUILD=1 ./pullsrc.sh` only the Perl tarball is fetched (used for EL5 image builds).
 
 ## Step 2: Building RPMs for Specific Platforms
 

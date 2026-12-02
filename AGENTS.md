@@ -23,9 +23,9 @@ docker run --rm -v .:/data elssh:el8
 
 ## Configuration
 
-- `version.env` — source versions (OpenSSH, OpenSSL, Perl). Committed.
-- `version-local.env` — user overrides like `PKGREL`, `WITH_OPENSSL`. Gitignored (`*-local*`).
-- `compile.sh` sources `version.env` then `version-local.env` (if present), so `version-local.env` wins.
+- `versions.conf` — source versions (OpenSSH, OpenSSL, Perl). Committed.
+- `versions-local.conf` — user overrides like `PKGREL`, `WITH_OPENSSL`. Gitignored (`*-local*`).
+- `compile.sh` sources `versions.conf` then `versions-local.conf` (if present), so `versions-local.conf` wins.
 
 ## Key variables
 
@@ -73,15 +73,15 @@ shfmt -w -i 0 -bn -ci compile.sh pullsrc.sh
 
 ## Gitignore
 
-`*-local*` is gitignored — version-local.env, editor swap files, etc. `*.tar.gz` is gitignored everywhere, including `downloads/`. Generated RPMs go to `output/` (also gitignored).
+`*-local*` is gitignored — versions-local.conf, editor swap files, etc. `*.tar.gz` is gitignored everywhere, including `downloads/`. Generated RPMs go to `output/` (also gitignored).
 
 ## Version bump workflow
 
-When the user says "update to &lt;version&gt;" (e.g. "update to 10.5", "update to 10.6p1"), perform the following steps autonomously. Only update `README.md` and `version.env` — do not touch other files unless explicitly asked.
+When the user says "update to &lt;version&gt;" (e.g. "update to 10.5", "update to 10.6p1"), perform the following steps autonomously. Only update `README.md` and `versions.conf` — do not touch other files unless explicitly asked.
 
 1. **Normalize the version**: append `p1` if not already present (all portable releases use `p1`). E.g. `10.5` → `10.5p1`.
 
-2. **Update `version.env`**: change the `OPENSSHSRC` line to `openssh-<version>.tar.gz`. `OPENSSHVER` is derived automatically from `OPENSSHSRC`. Do NOT change `OPENSSLSRC`/`OPENSSLVER` or any other line unless the user explicitly asks.
+2. **Update `versions.conf`**: change the `OPENSSHSRC` line to `openssh-<version>.tar.gz`. `OPENSSHVER` is derived automatically from `OPENSSHSRC`. Do NOT change `OPENSSLSRC`/`OPENSSLVER` or any other line unless the user explicitly asks.
 
 3. **Update `README.md`**: in the "Current Version" section, update only the OpenSSH version line. Leave the OpenSSL line unchanged.
 
@@ -94,7 +94,7 @@ When the user says "update to &lt;version&gt;" (e.g. "update to 10.5", "update t
 
 5. **Commit and tag** (do not push yet):
    ```bash
-   git add version.env README.md
+   git add versions.conf README.md
    git commit -m "bump: OpenSSH ${NEW_VERSION}_b${BUILD_NUM}"
    git tag "v${NEW_VERSION}_b${BUILD_NUM}"
    ```

@@ -94,9 +94,9 @@ TOPDIR_SELECT() {
 BUILD_RPM() {
 
 	# shellcheck disable=SC1091
-	source version.env
+	source versions.conf
 	# shellcheck disable=SC1091
-	[[ -f version-local.env ]] && source version-local.env
+	[[ -f versions-local.conf ]] && source versions-local.conf
 
 	local SOURCES=("$OPENSSHSRC"
 		"$OPENSSLSRC"

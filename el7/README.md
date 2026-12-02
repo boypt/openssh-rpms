@@ -13,7 +13,7 @@ services.
   `openssh.initv.spec` (SysVinit), selected via the `SPECFILE` env var.
 - OpenSSL mode: system OpenSSL >= 3 is used directly
   (`WITH_OPENSSL=1`), otherwise OpenSSL is built statically
-  (`WITH_OPENSSL=2`). Override via env, see `version.env`.
+  (`WITH_OPENSSL=2`). Override via env, see `versions.conf`.
 
 After installing the RPMs:
 
@@ -21,5 +21,5 @@ After installing the RPMs:
 systemctl enable --now sshd
 ```
 
-Versions come from `version.env`. For usage and supported distros see
+Versions come from `versions.conf`. For usage and supported distros see
 the root [README.md](../README.md).

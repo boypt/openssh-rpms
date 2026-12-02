@@ -68,7 +68,7 @@ confidence — this has been verified across the RPM-based distros listed.
 
 - `pullsrc.sh`: Script to download source packages.
 - `compile.sh`: Script to build RPMs.
-- `version.env`: config file for variables (versions, release number, OPENSSL MODE ...)
+- `versions.conf`: config file for variables (versions, release number, OPENSSL MODE ...)
 
 The directory (`el5`, `el6`, `el7`) serve as functional templates for different environment types. The `openssh.spec` are modified based on the shipped spec file from OpenSSH project.
 
@@ -83,9 +83,9 @@ The directory (`el5`, `el6`, `el7`) serve as functional templates for different 
 - OpenSSH 10.6p2 (see: [OpenSSH Official](https://www.openssh.com/))
 - OpenSSL 3.5.9 (see: [OpenSSL Official](https://openssl-library.org/source/))
 
-The build script reads `version.env` for version definitions.
+The build script reads `versions.conf` for version definitions.
 
-OpenSSL is not needed when using `WITH_OPENSSL=0`. (see `version.env`)
+OpenSSL is not needed when using `WITH_OPENSSL=0`. (see `versions.conf`)
 
 ## Build Requirements:
 
@@ -133,7 +133,7 @@ Note: It is unnecessary to build on each system — see
 can be installed and run on `Rocky Linux 8`/`AlmaLinux 8`/`Oracle Linux 8`, etc.
 
 1. Install build requirements listed above.
-2. Edit `version.env` file if necessary.
+2. Edit `versions.conf` file if necessary.
 3. Download source packages.
     ```bash
     ./pullsrc.sh

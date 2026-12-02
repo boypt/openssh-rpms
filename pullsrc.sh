@@ -21,9 +21,9 @@ arg1="${1:-}"
 # fail_command || true
 
 # shellcheck disable=SC1091
-source version.env
+source versions.conf
 # shellcheck disable=SC1091
-[[ -f version-local.env ]] && source version-local.env
+[[ -f versions-local.conf ]] && source versions-local.conf
 
 OPENSSHMIR=https://ftp.openbsd.org/pub/OpenBSD/OpenSSH/portable
 OPENSSLMIR=https://www.openssl.org/source/
